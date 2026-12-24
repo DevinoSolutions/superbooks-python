@@ -25,7 +25,6 @@ on:
     tags: ["v*"]
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
@@ -33,6 +32,8 @@ jobs:
     name: test before publish
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -67,6 +68,8 @@ jobs:
     name: build distributions
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -107,7 +110,7 @@ jobs:
       - name: Leak scan (source + built artifacts)
         run: python scripts/leak_scan.py --require-dist
 
-      - uses: DevinoSolutions/artifact/upload@v1
+      - uses: DevinoSolutions/artifact/upload@44df16680dcb504375db03d284d75808db18e4ed # v1
         with:
           name: dist
           path: dist/
@@ -123,7 +126,7 @@ jobs:
     permissions:
       id-token: write # required for OIDC trusted publishing
     steps:
-      - uses: DevinoSolutions/artifact/download@v1
+      - uses: DevinoSolutions/artifact/download@44df16680dcb504375db03d284d75808db18e4ed # v1
         with:
           name: dist
           path: dist/
