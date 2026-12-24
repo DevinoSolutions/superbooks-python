@@ -110,10 +110,12 @@ jobs:
       - name: Leak scan (source + built artifacts)
         run: python scripts/leak_scan.py --require-dist
 
-      - uses: DevinoSolutions/artifact/upload@44df16680dcb504375db03d284d75808db18e4ed # v1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
           path: dist/
+          if-no-files-found: error
+          retention-days: 7
 
   publish:
     name: publish to PyPI
@@ -126,7 +128,7 @@ jobs:
     permissions:
       id-token: write # required for OIDC trusted publishing
     steps:
-      - uses: DevinoSolutions/artifact/download@44df16680dcb504375db03d284d75808db18e4ed # v1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist
           path: dist/
